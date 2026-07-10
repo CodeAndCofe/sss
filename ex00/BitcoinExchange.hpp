@@ -18,7 +18,7 @@
 #include <fstream>
 #include <string>
 #include <map>
-
+#include <cstdlib>
 
 class BitcoinExchange
 {

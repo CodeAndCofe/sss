@@ -34,8 +34,8 @@ BitcoinExchange::BitcoinExchange(const char *file, const char *csv) : input_file
 
 BitcoinExchange::BitcoinExchange(BitcoinExchange &copy): input_file_name(copy.input_file_name), csv_file_name(copy.csv_file_name)
 {
-    this->csv_file.open(csv_file_name);
-    this->input_file.open(input_file_name);
+    this->csv_file.open(csv_file_name.c_str());
+    this->input_file.open(input_file_name.c_str());
     if (!input_file.is_open())
     {
         std::string error("Failed to open input file");
@@ -52,8 +52,8 @@ BitcoinExchange &BitcoinExchange::operator=(BitcoinExchange &copy)
 {
     this->input_file_name = copy.input_file_name;
     this->csv_file_name = copy.csv_file_name;
-    this->csv_file.open(csv_file_name);
-    this->input_file.open(input_file_name);
+    this->csv_file.open(csv_file_name.c_str());
+    this->input_file.open(input_file_name.c_str());
     if (!input_file.is_open())
     {
         std::string error("Failed to open input file");
