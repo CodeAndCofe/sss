@@ -6,7 +6,7 @@
 /*   By: aferryat <aferryat@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 19:33:39 by aferryat          #+#    #+#             */
-/*   Updated: 2026/07/05 14:50:41 by aferryat         ###   ########.fr       */
+/*   Updated: 2026/07/11 13:00:10 by aferryat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,15 +24,15 @@ class BitcoinExchange
 {
     private:
         std::map<std::string, double>    csv_map;
-        std::string   input_file_name;
-        std::string   csv_file_name;
-        std::ifstream input_file;
-        std::ifstream csv_file;
+        std::string                      input_file_name;
+        std::string                      csv_file_name;
+        std::ifstream                    input_file;
+        std::ifstream                    csv_file;
     public:
         BitcoinExchange();
         BitcoinExchange(const char *file, const char *csv);
-        BitcoinExchange(BitcoinExchange &copy);
-        BitcoinExchange &operator=(BitcoinExchange &copy);
+        BitcoinExchange(const BitcoinExchange &copy);
+        BitcoinExchange &operator=(const BitcoinExchange &copy);
         ~BitcoinExchange();
         std::string remove_spaces(std::string str);
         bool            valid_value_digits(std::string value);

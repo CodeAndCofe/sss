@@ -6,7 +6,7 @@
 /*   By: aferryat <aferryat@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 19:29:49 by aferryat          #+#    #+#             */
-/*   Updated: 2026/07/10 17:39:53 by aferryat         ###   ########.fr       */
+/*   Updated: 2026/07/11 08:48:00 by aferryat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,7 @@ class PmergeMe
         void                deque_init(char **data, size_t length);
         void                vector_init(char **data, size_t length);
         std::vector<int>    new_main_chain(std::vector<std::pair <int, int> > data);
-        std::vector<int>    new_pending_chain(std::vector<std::pair <int, int> > data);
         std::deque<int>     new_main_chain(std::deque<std::pair <int, int> > data);
-        std::deque<int>     new_pending_chain(std::deque<std::pair <int, int> > data);
         PmergeMe(char **data, size_t length);
         PmergeMe();
         PmergeMe(const PmergeMe &copy);

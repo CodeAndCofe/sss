@@ -6,7 +6,7 @@
 /*   By: aferryat <aferryat@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 19:34:04 by aferryat          #+#    #+#             */
-/*   Updated: 2026/07/10 20:21:25 by aferryat         ###   ########.fr       */
+/*   Updated: 2026/07/11 14:57:07 by aferryat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ BitcoinExchange::BitcoinExchange(const char *file, const char *csv) : input_file
     }
 }
 
-BitcoinExchange::BitcoinExchange(BitcoinExchange &copy): input_file_name(copy.input_file_name), csv_file_name(copy.csv_file_name)
+BitcoinExchange::BitcoinExchange(const BitcoinExchange &copy): input_file_name(copy.input_file_name), csv_file_name(copy.csv_file_name)
 {
     this->csv_file.open(csv_file_name.c_str());
     this->input_file.open(input_file_name.c_str());
@@ -48,7 +48,7 @@ BitcoinExchange::BitcoinExchange(BitcoinExchange &copy): input_file_name(copy.in
     }
 }
 
-BitcoinExchange &BitcoinExchange::operator=(BitcoinExchange &copy) 
+BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &copy) 
 {
     this->input_file_name = copy.input_file_name;
     this->csv_file_name = copy.csv_file_name;
@@ -111,12 +111,12 @@ void    BitcoinExchange::valid_date(std::string  date, std::string line)
 
     std::string error = "bad input => " + line;
     int max_days[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (date.length() != 10)
+        throw error;
     years = valid_digits(date, 4);
     months = valid_digits(std::string (date.c_str() + 5), 2);
     days = valid_digits(std::string (date.c_str() + 8), 2);
     if (years == "\0" || days == "\0" || months == "\0")
-        throw error;
-    if (date.length() != 10)
         throw error;
     int year = std::atoi(years.c_str());
     int month = std::atoi(months.c_str());
