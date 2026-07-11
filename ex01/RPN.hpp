@@ -14,6 +14,7 @@
 #define RPN_HPP
 #include <iostream>
 #include <stack>
+#include <climits>
 
 class RPN
 {

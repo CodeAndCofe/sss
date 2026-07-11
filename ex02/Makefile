@@ -1,7 +1,7 @@
 SRC=main.cpp PmergeMe.cpp
 CPP=c++
 OBJ=$(SRC:.cpp=.o)
-FLAGS= -Wall -Werror -Wextra -std=c++98
+FLAGS= -Wall -Werror -Wextra -std=c++98 -fsanitize=address
 NAME=PmergeMe
 HEADER=PmergeMe.hpp
 
